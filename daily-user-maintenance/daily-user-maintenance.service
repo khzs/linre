@@ -1,0 +1,18 @@
+[Unit]
+Description=Daily pi, Homebrew, and Flatpak maintenance
+Documentation=file:///home/kocsihor/.local/share/doc/daily-user-maintenance/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zsh -lic "pi update --extensions \
+\
+&& brew autoremove \
+&& brew cleanup --prune=all \
+&& brew upgrade -y \
+\
+&& flatpak upgrade -y \
+&& flatpak uninstall --unused -y \
+\
+&& fwupdmgr get-updates"
